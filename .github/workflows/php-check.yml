@@ -1,0 +1,17 @@
+name: PHP validation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  syntax-and-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP version
+        run: php --version
+      - name: Syntax
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Validation functions
+        run: php tests/validation.php
