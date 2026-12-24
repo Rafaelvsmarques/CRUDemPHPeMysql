@@ -1,23 +1,11 @@
-<h1>Novo Usuário</h1>
-<form action="?page=salvar" method="POST">
-	<input type="hidden" name="acao" value="cadastrar">
-    <div class="mb-3">
-        <label for="nome">Nome</label>
-        <input type="text" name="nome" id="nome" class="form-control" required>
-    </div>
-    <div class ="mb-3">
-       <label for="email">E-mail</label>
-       <input type="email" name="email" id="email" class="form-control" required> 
-     </div>  
-      <div class ="mb-3">
-       <label for="senha">Senha</label>
-       <input type="password" name="senha" id="senha" class="form-control" required> 
-     </div>
-      <div class ="mb-3">
-       <label for="data_nasc">Data de Nascimento</label>
-       <input type="date" name="data_nasc" id="data_nasc" class="form-control"> 
-     </div> 
-      <div class="mb-3">
-         <button type="submit" class="btn btn-primary">Enviar</button>	
-      </div>  
+<?php if (!defined('CRUD_ENTRY')) { http_response_code(404); exit; } ?>
+<h1>Novo usuário fictício</h1>
+<form action="?page=salvar" method="post">
+<input type="hidden" name="csrf" value="<?=escape($_SESSION['csrf'])?>">
+<input type="hidden" name="acao" value="cadastrar">
+<div class="mb-3"><label for="nome">Nome fictício</label><input class="form-control" id="nome" name="nome" maxlength="120" required></div>
+<div class="mb-3"><label for="email">E-mail fictício</label><input class="form-control" id="email" name="email" type="email" maxlength="254" required></div>
+<div class="mb-3"><label for="senha">Senha de teste (12 a 72 caracteres)</label><input class="form-control" id="senha" name="senha" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></div>
+<div class="mb-3"><label for="data_nasc">Data de nascimento fictícia (opcional)</label><input class="form-control" id="data_nasc" name="data_nasc" type="date"></div>
+<button class="btn btn-primary" type="submit">Cadastrar</button>
 </form>
