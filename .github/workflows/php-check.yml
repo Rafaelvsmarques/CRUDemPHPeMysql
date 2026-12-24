@@ -15,3 +15,32 @@ jobs:
         run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Validation functions
         run: php tests/validation.php
+  mysql-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root-ci-only
+          MYSQL_DATABASE: crud_ci
+          MYSQL_USER: crud_lab
+          MYSQL_PASSWORD: synthetic-ci-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      CRUD_DB_HOST: 127.0.0.1
+      CRUD_DB_NAME: crud_ci
+      CRUD_DB_USER: crud_lab
+      CRUD_DB_PASSWORD: synthetic-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify PHP MySQL driver
+        run: php -m | grep -i '^mysqli$'
+      - name: Run isolated CRUD HTTP integration
+        run: python3 tests/integration.py

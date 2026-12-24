@@ -12,4 +12,4 @@ Não migre um banco real sem backup e avaliação. A coluna senha precisa suport
 php -l index.php
 php tests/validation.php
 ```
-CI proposta para verificação sintática e funções puras. Testes integrados com MySQL ainda pendentes, portanto a alteração deve permanecer em revisão até validação. Implementação assistida por IA.
+A CI verifica sintaxe, funções puras e integração HTTP com um MySQL 8 descartável. O teste integrado exercita cadastro, listagem, edição, exclusão, CSRF, validação e hash de senha em dados fictícios. Consulte os resultados no GitHub Actions; a integração exige um banco vazio isolado chamado `crud_ci`, nunca uma base real. Implementação assistida por IA.
